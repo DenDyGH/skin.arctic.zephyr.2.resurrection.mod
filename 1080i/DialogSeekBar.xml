@@ -10,6 +10,11 @@
     <animation effect="fade" end="0" start="100" time="300">WindowClose</animation>
     <animation effect="fade" start="0" end="100" time="300">VisibleChange</animation>
     <onload condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onload>
+    <!-- The live TV plot waits 1 s before its autoscroll counts: a textbox adds the time it
+         was hidden to its scroll delay, so it would start scrolling at once -->
+    <onload>CancelAlarm(LiveTVOSDPlotScroll,true)</onload>
+    <onload>ClearProperty(LiveTVOSDPlotScroll,Home)</onload>
+    <onload>AlarmClock(LiveTVOSDPlotScroll,SetProperty(LiveTVOSDPlotScroll,1,Home),00:01,silent)</onload>
     <controls>
         <control type="group">
             <visible>!Integer.IsEqual(Player.CacheLevel,100)</visible>

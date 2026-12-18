@@ -438,7 +438,7 @@
                         <aligny>top</aligny>
                         <font>font_plotbox</font>
                         <textcolor>panel_fg_70</textcolor>
-                        <autoscroll delay="6000" time="3000" repeat="6000">true</autoscroll>
+                        <autoscroll delay="6000" time="3000" repeat="6000">!String.IsEmpty(Window(Home).Property(LiveTVOSDPlotScroll))</autoscroll>
                         <label>$VAR[LiveTVOSDPlotLabel]</label>
                         <visible>Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)</visible>
                     </control>
