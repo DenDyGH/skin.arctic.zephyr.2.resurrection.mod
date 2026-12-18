@@ -565,6 +565,16 @@
                         <textcolor>panel_fg_100</textcolor>
                         <selectedcolor>panel_fg_100</selectedcolor>
                         <label>$INFO[System.Time]</label>
+                        <visible>![Skin.HasSetting(LiveTVOSDEpgImage) + !String.IsEmpty(PVR.EpgEventIcon)]</visible>
+                    </control>
+                    <control type="image" description="Programme image">
+                        <left>20</left>
+                        <right>20</right>
+                        <top>20</top>
+                        <bottom>20</bottom>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[PVR.EpgEventIcon]</texture>
+                        <visible>Skin.HasSetting(LiveTVOSDEpgImage) + !String.IsEmpty(PVR.EpgEventIcon)</visible>
                     </control>
                     <!-- <control type="textbox">
                         <font>font_plotbox</font>

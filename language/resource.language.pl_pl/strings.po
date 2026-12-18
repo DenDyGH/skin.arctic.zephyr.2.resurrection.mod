@@ -2327,3 +2327,8 @@ msgstr "Zapobiegaj przeładowaniu"
 msgctxt "#31613"
 msgid "Show programme plot in live TV OSD"
 msgstr "Pokazuj opis programu w OSD telewizji"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31614"
+msgid "Show programme image instead of the clock in live TV OSD"
+msgstr "Pokazuj obrazek programu zamiast zegara w OSD telewizji"

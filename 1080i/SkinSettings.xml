@@ -793,6 +793,13 @@
                             <onclick>Skin.ToggleSetting(LiveTVOSDPlot)</onclick>
                         </control>
 
+                        <control type="radiobutton" id="19545" description="Programme image instead of the clock in live TV OSD">
+                            <include>Defs_Settings_Button</include>
+                            <label>$LOCALIZE[31614]</label>
+                            <selected>Skin.HasSetting(LiveTVOSDEpgImage)</selected>
+                            <onclick>Skin.ToggleSetting(LiveTVOSDEpgImage)</onclick>
+                        </control>
+
                         <control type="radiobutton" id="19505" description="Auto pop-up OSD dialogs">
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31409]</label>
