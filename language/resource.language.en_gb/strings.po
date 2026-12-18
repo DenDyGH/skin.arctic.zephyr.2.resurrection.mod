@@ -2337,3 +2337,8 @@ msgstr ""
 msgctxt "#31612"
 msgid "Prevent reload"
 msgstr ""
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31613"
+msgid "Show programme plot in live TV OSD"
+msgstr ""

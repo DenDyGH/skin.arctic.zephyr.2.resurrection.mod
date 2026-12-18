@@ -786,6 +786,13 @@
                             <enable>Skin.HasSetting(DisableOSDInfo) + !Skin.HasSetting(HideOSDInfoPanel)</enable>
                         </control>
 
+                        <control type="radiobutton" id="19544" description="Show plot in live TV OSD">
+                            <include>Defs_Settings_Button</include>
+                            <label>$LOCALIZE[31613]</label>
+                            <selected>Skin.HasSetting(LiveTVOSDPlot)</selected>
+                            <onclick>Skin.ToggleSetting(LiveTVOSDPlot)</onclick>
+                        </control>
+
                         <control type="radiobutton" id="19505" description="Auto pop-up OSD dialogs">
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31409]</label>

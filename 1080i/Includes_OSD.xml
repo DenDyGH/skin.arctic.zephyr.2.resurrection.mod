@@ -269,6 +269,15 @@
         <centerbottom>95</centerbottom>
     </include>
 
+    <!-- A textbox scrolls back to the top only when its text changes: invisible marks
+         change the text whenever the info bar (OK) or the OSD (VideoOSD.xml flips
+         the property) opens -->
+    <variable name="LiveTVOSDPlotLabel">
+        <value condition="[Player.ShowInfo | Window.IsActive(DialogFullScreenInfo.xml)] + !String.IsEmpty(Window(Home).Property(LiveTVOSDPlotFlip))">$INFO[VideoPlayer.Plot][COLOR 00000000].[/COLOR][COLOR 00000000],[/COLOR]</value>
+        <value condition="[Player.ShowInfo | Window.IsActive(DialogFullScreenInfo.xml)]">$INFO[VideoPlayer.Plot][COLOR 00000000].[/COLOR]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(LiveTVOSDPlotFlip))">$INFO[VideoPlayer.Plot][COLOR 00000000],[/COLOR]</value>
+        <value>$INFO[VideoPlayer.Plot]</value>
+    </variable>
     <include name="OSD_LiveTV_Seekbar">
         <control type="group">
             <visible>!Window.IsVisible(DialogPVRChannelsOSD.xml) + !Window.IsVisible(DialogPVRChannelGuide.xml) + !Window.IsVisible(1139)</visible>
@@ -285,6 +294,13 @@
                 <control type="image">
                     <texture colordiffuse="panel_bg" border="10">diffuse/box-sharp.png</texture>
                     <animation effect="fade" end="75" condition="true">Conditional</animation>
+                    <visible>![Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)]</visible>
+                </control>
+                <control type="image" description="Background with plot">
+                    <top>-150</top>
+                    <texture colordiffuse="panel_bg" border="10">diffuse/box-sharp.png</texture>
+                    <animation effect="fade" end="75" condition="true">Conditional</animation>
+                    <visible>Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)</visible>
                 </control>
                 <control type="image" id="2334">
                     <top>50</top>
@@ -292,12 +308,14 @@
                     <bordersize>20</bordersize>
                     <texture background="true">$INFO[Player.Icon]</texture>
                     <visible>!String.IsEmpty(Player.Icon)</visible>
+                    <animation effect="slide" end="0,-75" time="0" condition="Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)">Conditional</animation>
                 </control>
                 <control type="image">
                     <top>50</top>
                     <aspectratio>keep</aspectratio>
                     <bordersize>20</bordersize>
                     <texture colordiffuse="panel_fg_100">diffuse/circle.png</texture>
+                    <animation effect="slide" end="0,-75" time="0" condition="Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)">Conditional</animation>
                     <visible>String.IsEmpty(Player.Icon) | String.IsEmpty(Control.GetLabel(2334))</visible>
                 </control>
                 <control type="label">
@@ -307,6 +325,7 @@
                     <font>font_overlay_title</font>
                     <textcolor>panel_bg</textcolor>
                     <label>$INFO[VideoPlayer.ChannelNumberLabel]</label>
+                    <animation effect="slide" end="0,-75" time="0" condition="Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)">Conditional</animation>
                     <visible>String.IsEmpty(Player.Icon) | String.IsEmpty(Control.GetLabel(2334))</visible>
                 </control>
             </control>
@@ -319,6 +338,13 @@
                 <control type="image">
                     <texture colordiffuse="panel_bg" border="10">diffuse/box-sharp.png</texture>
                     <animation effect="fade" end="75" condition="true">Conditional</animation>
+                    <visible>![Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)]</visible>
+                </control>
+                <control type="image" description="Background with plot">
+                    <top>-150</top>
+                    <texture colordiffuse="panel_bg" border="10">diffuse/box-sharp.png</texture>
+                    <animation effect="fade" end="75" condition="true">Conditional</animation>
+                    <visible>Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)</visible>
                 </control>
                 <control type="group">
                     <right>30</right>
@@ -335,6 +361,7 @@
                         <textcolor>ffededed</textcolor>
                         <selectedcolor>ffededed</selectedcolor>
                         <label>$INFO[VideoPlayer.ChannelNumberLabel] &#8226; $INFO[VideoPlayer.ChannelName]</label>
+                        <animation effect="slide" end="0,-75" time="0" condition="Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)">Conditional</animation>
                     </control>
                     <control type="label">
                         <font>font_small_bold</font>
@@ -343,6 +370,7 @@
                         <textcolor>ffededed</textcolor>
                         <selectedcolor>ffededed</selectedcolor>
                         <label>$INFO[System.Time] (-$INFO[PVR.TimeshiftOffset]) - $INFO[VideoPlayer.EndTime]</label>
+                        <animation effect="slide" end="0,-150" time="0" condition="Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)">Conditional</animation>
                         <visible>Window.IsVisible(videoosd) + PVR.IsTimeShift</visible>
                     </control>
                     <control type="label">
@@ -352,6 +380,7 @@
                         <textcolor>ffededed</textcolor>
                         <selectedcolor>ffededed</selectedcolor>
                         <label>$INFO[VideoPlayer.StartTime]$INFO[VideoPlayer.EndTime, - ,]</label>
+                        <animation effect="slide" end="0,-150" time="0" condition="Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)">Conditional</animation>
                         <visible>!PVR.IsTimeShift</visible>
                     </control>
                     <control type="label">
@@ -363,10 +392,12 @@
                         <textcolor>ffededed</textcolor>
                         <selectedcolor>ffededed</selectedcolor>
                         <label>$INFO[Player.Title]</label>
+                        <animation effect="slide" end="0,-150" time="0" condition="Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)">Conditional</animation>
                     </control>
 
                     <control type="group">
                         <width>1306</width>
+                        <animation effect="slide" end="0,-150" time="0" condition="Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)">Conditional</animation>
                         <control type="label">
                             <font>font_tiny</font>
                             <top>55</top>
@@ -398,6 +429,18 @@
                             <selectedcolor>b3ededed</selectedcolor>
                             <label>$VAR[PVRTimeRemainingVar]</label>
                         </control>
+                    </control>
+
+                    <control type="textbox" description="Plot">
+                        <top>-55</top>
+                        <height>160</height>
+                        <left>40</left>
+                        <aligny>top</aligny>
+                        <font>font_plotbox</font>
+                        <textcolor>panel_fg_70</textcolor>
+                        <autoscroll delay="6000" time="3000" repeat="6000">true</autoscroll>
+                        <label>$VAR[LiveTVOSDPlotLabel]</label>
+                        <visible>Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)</visible>
                     </control>
 
                     <control type="group">
@@ -505,8 +548,16 @@
                 <control type="image">
                     <texture colordiffuse="panel_bg" border="10">diffuse/box-sharp.png</texture>
                     <animation effect="fade" end="75" condition="true">Conditional</animation>
+                    <visible>![Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)]</visible>
+                </control>
+                <control type="image" description="Background with plot">
+                    <top>-150</top>
+                    <texture colordiffuse="panel_bg" border="10">diffuse/box-sharp.png</texture>
+                    <animation effect="fade" end="75" condition="true">Conditional</animation>
+                    <visible>Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)</visible>
                 </control>
                 <control type="group">
+                    <animation effect="slide" end="0,-75" time="0" condition="Skin.HasSetting(LiveTVOSDPlot) + !String.IsEmpty(VideoPlayer.Plot)">Conditional</animation>
                     <control type="label">
                         <aligny>center</aligny>
                         <align>center</align>
