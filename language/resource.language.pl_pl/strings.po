@@ -2330,5 +2330,5 @@ msgstr "Pokazuj opis programu w OSD telewizji"
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31614"
-msgid "Show programme image instead of the clock in live TV OSD"
-msgstr "Pokazuj obrazek programu zamiast zegara w OSD telewizji"
+msgid "Show programme image under the clock in live TV OSD"
+msgstr "Pokazuj obrazek programu pod zegarem w OSD telewizji"
