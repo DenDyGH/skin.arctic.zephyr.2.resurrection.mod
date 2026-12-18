@@ -6,6 +6,9 @@
     <onload condition="Player.PauseEnabled + [Skin.HasSetting(HidePlayPauseButton) + !Skin.HasSetting(HideStopButton)]">SetFocus(15)</onload>
     <onload condition="Player.PauseEnabled + [Skin.HasSetting(HidePlayPauseButton) + Skin.HasSetting(HideStopButton)]">SetFocus(18)</onload>
     <onunload>ClearProperty(OSDInfo,Home)</onunload>
+    <!-- Flips on every OSD open so the live TV plot starts again from the top -->
+    <onload condition="String.IsEmpty(Window(Home).Property(LiveTVOSDPlotFlip))">SetProperty(LiveTVOSDPlotFlip,1,Home)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(LiveTVOSDPlotFlip))">ClearProperty(LiveTVOSDPlotFlip,Home)</onload>
     <onunload>CancelAlarm(osd_timeout,true)</onunload>
     <controls>
 

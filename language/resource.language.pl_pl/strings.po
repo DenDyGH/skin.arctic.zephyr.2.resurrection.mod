@@ -2322,3 +2322,13 @@ msgstr "Showcase Square2"
 msgctxt "#31612"
 msgid "Prevent reload"
 msgstr "Zapobiegaj przeładowaniu"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31613"
+msgid "Show programme plot in live TV OSD"
+msgstr "Pokazuj opis programu w OSD telewizji"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31614"
+msgid "Show programme image under the clock in live TV OSD"
+msgstr "Pokazuj obrazek programu pod zegarem w OSD telewizji"
